@@ -48,7 +48,8 @@ def acheter_produit(produits):
     if quantite <= produits[nom]["quantite"]:
         produits[nom]["quantite"] -= quantite
         total = quantite * produits[nom]["prix"]
-        print(f"Achat réussi. Total: {total}$")
+        print(f"--------- VOICI VOTRE REÇU ---------")
+        print(f"Achat réussi. {nom} | Quantité: {quantite} | Total: {total}$")
     else:
         print("Stock insuffisant.")
 

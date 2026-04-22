@@ -14,6 +14,11 @@ produits = {
         "the": {"quantite": 15, "prix": 2.0},
     }
 
+def afficher_produit(produits):
+    print("\nProduits disponibles:")
+    for nom, details in produits.items():
+        print(f"{nom}: Quantité: {details['quantite']}, Prix: {details['prix']}$")
+    
 
 def ajouter_produit(inventaire, produits, nom, quantite, prix):
    #validation de securiter (n'est jamais faire confiance aux donnees entrant)
@@ -80,11 +85,9 @@ def interface_utilisateur(produits):
             choix = input("Entrez votre choix: ")
 
             if choix == "1":
-                print("\nProduits disponibles:")
-                for nom, details in produits.items():
-                    print(f"{nom}: Quantité: {details['quantite']}, Prix: {details['prix']}$")
-                    produits.get(nom, details)
-                    choisir = input("Veuillez choisir un produit:")
+             afficher_produit(produits)
+             return interface_utilisateur(produits)
+                 
                     
             elif choix == "2":
                nom = input("Veuillez entrez le nom du produit:")

@@ -1,4 +1,6 @@
 
+import json
+
 produits = {
         "pomme": {"quantite": 10, "prix": 1.5},
         "banane": {"quantite": 20, "prix": 0.5},
@@ -45,22 +47,26 @@ def achat_produit(inventaire, nom, quantite):
         #succes on renvoie les infos de la vente
         return {"succes": True, "total": total}
 
-def vendre_produit(nom, quantite, prix):
 
-    print("Bienvenue dans notre magasin!")
-    print("------- Votre Facture -------")
+def sauvegarder_inventaire(produits, nom_fichier): 
 
-    if quantite in produits == 0:
-        print("Quantité insuffisante en stock.")
+    #sauvegarder l'inventaire dans un fichier JSON 
+    with open(nom_fichier, "w") as fichier:
+        json.dump(produits, fichier, indent=4)
+    #Charger l'inventaire depuis un fichier JSON
+    def charger_inventaire():
+        try:
+            with open(nom_fichier, "r") as fichier:
+                return json.load(fichier)
+        except FileNotFoundError:
+            print("Fichier d'inventaire non trouvé. Création d'un nouvel inventaire.")
+            return {}
+        
+    #utilisation de la fonction de chargement pour initialiser l'inventaire
+    sauvegarder_inventaire(produits, nom_fichier)
+    inventaire = charger_inventaire()
+    print("Inventaire chargé:", inventaire)
 
-    if nom in produits:
-            produits[nom]["quantite"] += quantite
-            produits[nom]["prix"] = prix
-
-            produits[quantite] =  quantite - 1
-
-            total = quantite * prix
-            print(f"Vous avez acheter {quantite} {nom}(s) pour un total) de {total}$")
 
 
 def interface_utilisateur(produits):
@@ -114,6 +120,8 @@ def interface_utilisateur(produits):
 
                  #on intercepte le signal de return
                  if resultat["succes"]:
+                    print("Bienvenue dans notre magasin!")
+                    print("------- Votre Facture -------")
                     print(f"Achat réussi. {nom} | Quantité: {quantite} | Total: {resultat['total']}$")
                  else:
                      if resultat["erreur"] == "introuvable.":
